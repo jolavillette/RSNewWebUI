@@ -187,42 +187,6 @@ const SetLimits = () => {
   };
 };
 
-const SetOpMode = () => {
-  let opmode = undefined;
-  const setmode = () =>
-    rs.rsJsonApiRequest('/rsconfig/SetOperatingMode', {
-      opMode: Number(opmode),
-    });
-  return {
-    oninit: () =>
-      rs.rsJsonApiRequest('/rsConfig/getOperatingMode', {}, (data) => (opmode = data.retval)),
-    view: () => [
-      m('.nw-config-row', [
-        m('p.nw-label', [
-          'Operating mode',
-          util.tooltip(
-            `No Anon D/L: Switches off file forwarding\n
-            Gaming Mode: 25% standard traffic and TODO: Reduced popups\n
-            Low traffic: 10% standard traffic and TODO: pause all file transfers\n`
-          )
-        ]),
-        select(
-          'select.nw-input',
-          {
-            'aria-label': 'Operating mode',
-            oninput: (e) => (opmode = e.target.value),
-            value: opmode,
-            onchange: setmode,
-          },
-          ['Normal', 'No Anon D/L', 'Gaming', 'Low traffic'].map((val, i) =>
-            m(`option[value=${i + 1}]`, val)
-          )
-        ),
-      ]),
-    ],
-  };
-};
-
 const displayIPAddresses = () => {
   return {
     view: ({ attrs: { details } }) =>
@@ -638,7 +602,6 @@ const Component = () => {
             m(NetworkConfigForm, { isHiddenMode }),
             m('hr.nw-rule'),
             m(SetLimits),
-            !isHiddenMode && m(SetOpMode),
             !isHiddenMode && m(displayIPAddresses, { details }),
           ]),
         ]),
