@@ -667,8 +667,24 @@ function cleanRetroshareId(value) {
   }
 }
 
+//  A chat message that carries a picture is HTML: the typed text, escaped, then
+//  the <img> tag, in a body as RetroShare-GUI sends its messages. Other programs
+//  (Xeres) take a message without a body for plain text and showed the tag and
+//  its base64 data instead of the picture. A message without a picture stays
+//  plain text.
+function chatMessageWithImage(text, imgTag) {
+  if (!text) return `<body>${imgTag}</body>`;
+  const escaped = String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\r\n|\r|\n/g, '<br/>');
+  return `<body><span>${escaped}</span><br/>${imgTag}</body>`;
+}
+
 module.exports = {
   rsJsonApiRequest,
+  chatMessageWithImage,
   idToHex: hexId,
   connectionState,
   apiStats,
