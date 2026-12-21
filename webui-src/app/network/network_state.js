@@ -404,7 +404,7 @@ function sendDirectChatMessage() {
   if ((!text && !attached) || !State.currentChatPeerId) return;
 
   const fullMsg = attached
-    ? (text ? `${text}\n${attached.imgTag}` : attached.imgTag)
+    ? rs.chatMessageWithImage(text, attached.imgTag)
     : text;
 
   // The selected conversation may change before the send completes.
