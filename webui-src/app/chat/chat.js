@@ -448,7 +448,7 @@ const ChatConversationView = () => {
               if (!msg && !attached) return;
 
               const fullMsg = attached
-                ? (msg ? `${msg}\n${attached.imgTag}` : attached.imgTag)
+                ? rs.chatMessageWithImage(msg, attached.imgTag)
                 : msg;
 
               ChatHubState.drafts[roomId] = '';
