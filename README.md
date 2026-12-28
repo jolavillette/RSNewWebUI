@@ -83,3 +83,9 @@ Before you send a change, run in `webui-src/`:
 
 [docs/design-system.md](docs/design-system.md) describes the colors, the controls
 and the themes.
+
+## Credits
+
+The web interface is the work of the RetroShare contributors, defnax and zelfroster
+among the first. The CMake script that builds it without Node.js is the work of
+David Bears.
