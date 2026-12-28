@@ -86,6 +86,6 @@ and the themes.
 
 ## Credits
 
-The web interface is the work of the RetroShare contributors, defnax and zelfroster
+The web interface is the work of the RetroShare contributors, [defnax](https://github.com/defnax) and [zelfroster](https://github.com/zelfroster)
 among the first. The CMake script that builds it without Node.js is the work of
-David Bears.
+[David Bears](https://github.com/dbear496).
