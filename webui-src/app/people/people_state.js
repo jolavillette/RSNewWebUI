@@ -693,7 +693,7 @@ function sendDistantChatMessage() {
   if ((!text && !attached) || !State.chatPid || !State.selectedId) return;
 
   const fullMsg = attached
-    ? (text ? `${text}\n${attached.imgTag}` : attached.imgTag)
+    ? rs.chatMessageWithImage(text, attached.imgTag)
     : text;
 
   // Capture the recipient and sender before the request can outlive this view.
