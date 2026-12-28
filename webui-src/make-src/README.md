@@ -1,5 +1,6 @@
-**This folder contains files needed to create webfiles at compile-time and qmake**
+This folder holds the scripts that make the web interface:
 
-* init.sh	creates dummy files at qmake
-* build.sh	creates files at compile time
-* template.js	start of compiled app.js, containing additional created content
+* `build.js`, `build.sh`, `build.bat`: write the folder `webui/`
+* `template.js`: the start of the compiled `app.js`
+* `icons.js`, `fonts.js`: write the icon and font files
+* `*.test.js`: the tests
