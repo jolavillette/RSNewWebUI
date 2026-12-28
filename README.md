@@ -1,208 +1,91 @@
 # RetroShare Web Interface
 
-This project is the browser interface for
-[RetroShare](https://github.com/RetroShare/RetroShare). It talks to RetroShare
-through its JSON API.
+The browser interface of RetroShare: chats, mail, files, forums, channels and
+boards of your node, from any modern browser. It talks to the node through its
+JSON API, on your own computer or on a server without a screen.
 
-Recent RetroShare releases already include this interface. Follow this guide if
-you want to build it yourself, change it, or contribute to it.
+This repository is a fork of [RetroShare/RSNewWebUI](https://github.com/RetroShare/RSNewWebUI).
+Its branch `combo` is the web interface of
+[RetroShare Bleeding Edge](https://github.com/jolavillette/RetroShare): its
+packages already contain it, there is nothing to install.
 
-## What you need
+## Branches
 
-- RetroShare 0.6.5 or newer, with the JSON API enabled
-- A modern web browser
+| Branch | Content |
+|---|---|
+| `combo` | the web interface of Bleeding Edge: `master` with our branches merged, rebuilt at each update |
+| `fix/...`, `feature/...` | one branch per change |
+| `master` | the commit `combo` starts from |
 
-## Set up RetroShare
+## Pages
 
-### Enable the JSON API
+- **Home**: your RetroShare ID, to give to a friend.
+- **Network**: your friends and their nodes.
+- **People**: identities and contacts.
+- **Chat**: chat rooms and private chats.
+- **Mail**, **Files**, **Channels**, **Forums**, **Boards**.
+- **Statistics** and **Config**: how the node runs, its settings.
 
-1. Open RetroShare.
-2. Go to **Preferences > JSON API**.
-3. Enable **RetroShare JSON API Server**.
+Light and dark themes, on a computer or a phone.
 
-### Enable the Web Interface
+## Use it
 
-1. Go to **Preferences > Web Interface**.
-2. Enable the Web Interface.
-3. Choose a password.
-4. Set **Web interface directory** to this repository's `webui/` directory if
-   RetroShare does not find it automatically.
-5. Click **Apply**.
+### With the desktop application
 
-The JSON API page should now show an authenticated token named
-`webui:<your password>`.
+1. In **Preferences > JSON API**, enable **RetroShare JSON API Server**.
+2. In **Preferences > Web Interface**, enable the web interface, choose a
+   password and click **Apply**.
+3. Open <http://localhost:9092/index.html> and log in with that password.
 
-## Open the interface
+If you changed the port of the JSON API, use yours instead of `9092`.
 
-Open [https://localhost:9092/index.html](https://localhost:9092/index.html) in
-your browser. If you changed the JSON API port, replace `9092` with that port.
+### With a node on a server
 
-### Connect to a remote or headless server
+On the server:
 
-The Web Interface listens on localhost by default. To reach RetroShare on a
-remote server, run this command on your local computer:
+    retroshare-service -U list -W
 
-```sh
-ssh -L 9092:localhost:9092 -N login@server
-```
+It asks for a password for the web interface, then lists the profiles: pick
+one, or type `c` to create a new one. `retroshare-service --help` gives the other
+options.
 
-Keep that command running, then open
-[https://localhost:9092/index.html](https://localhost:9092/index.html).
+The web interface only listens on the server itself. From your computer, open a
+tunnel, keep it running, and use the same address as above:
 
-The Web Interface cannot create a new RetroShare node. Create the node with the
-desktop interface first, then copy its RetroShare data directory to the server.
-On Linux this directory is usually `.retroshare/`.
+    ssh -L 9092:localhost:9092 -N login@server
 
-Start the service on the server with:
+## Build
 
-```sh
-./retroshare-service/src/retroshare-service -U list -W
-```
+You need git and Node.js 24 or newer, with npm:
 
-Follow the prompts to select the profile and enter its passwords.
+    git clone -b combo https://github.com/jolavillette/RSNewWebUI.git
+    cd RSNewWebUI/webui-src
+    npm ci
+    npm run build
 
-## Contributing
+The result is the folder `webui/`, at the root of the repository. To try it, put
+its path in **Preferences > Web Interface > Web interface directory**, click
+**Apply** and reload the page.
 
-To work on the source, you need:
+A build of RetroShare makes the web interface by itself, without Node.js: see
+[its guide](https://github.com/jolavillette/RetroShare/blob/bleeding-edge/BUILD-cmake.md).
 
-- Node.js 24 or newer and npm
-- `sh` on macOS or Linux; Windows uses the included batch file
-- `qmake` only if you want to use RetroShare's qmake build integration
+## Change it
 
-### First-time setup
+The JavaScript is in `webui-src/app/`, the styles in `webui-src/app/scss/`.
+Never edit `webui/` or `webui-src/styles.css`: the build writes them. Commit
+`styles.css` with the SCSS change it comes from.
 
-Fork the repository, clone your fork, and install the locked dependencies:
+Before you send a change, run in `webui-src/`:
 
-```sh
-git clone https://github.com/YOUR-USERNAME/RSNewWebUI.git
-cd RSNewWebUI/webui-src
-npm ci
-```
+    npm run build
+    npm run lint
 
-### Where to make changes
+[docs/design-system.md](docs/design-system.md) describes the colors, the controls
+and the themes.
 
-- JavaScript source is in `webui-src/app/`.
-- SCSS source is in `webui-src/app/scss/`.
-- `webui-src/styles.css` is generated from `app/scss/main.scss`. Do not edit it
-  by hand, but commit it with the SCSS changes that generated it.
-- Everything in `webui/` is build output. Do not edit those files by hand.
-- `webui-src/app/mithril.js` contains Mithril 2.3.8. Change it only when
-  intentionally upgrading Mithril.
+## Credits
 
-### Normal development commands
-
-Run these commands from `webui-src/`:
-
-```sh
-npm run build
-npm run lint
-```
-
-`npm run build` compiles the SCSS and creates the complete `webui/` directory.
-It automatically uses `build.bat` on Windows and `build.sh` on macOS or Linux.
-
-`npm run lint` checks the source files and does not require `webui/` to exist.
-
-See [the design system](docs/design-system.md) for UI conventions and themes.
-
-To rebuild CSS whenever an SCSS file changes, run:
-
-```sh
-npm run watch
-```
-
-Watch mode updates `webui-src/styles.css` only. Run `npm run build` when you
-also need to update the files in `webui/`.
-
-### Using qmake during development
-
-Run qmake from the repository root:
-
-```sh
-qmake .
-```
-
-qmake copies the committed `webui-src/styles.css`; it does not compile SCSS.
-After changing SCSS, run `npm run build` first. Rerun `qmake .` when you need
-qmake to package newer WebUI files; `make` alone does not do that for this
-project.
-
-A standalone checkout may show a warning about a missing `../retroshare.pri`.
-The WebUI files are still generated.
-
-### Building without npm or qmake
-
-These commands create `webui/` from the files already stored in the repository.
-They do not compile SCSS.
-
-From the repository root on macOS or Linux:
-
-```sh
-sh webui-src/make-src/build.sh
-```
-
-From the repository root on Windows:
-
-```bat
-webui-src\make-src\build.bat
-```
-
-### Optional focused builds
-
-The normal `npm run build` command is the easiest choice. On macOS or Linux,
-you can rebuild only one generated file from `webui-src/`:
-
-```sh
-# JavaScript only
-sh make-src/build.sh "" app.js
-
-# HTML only
-sh make-src/build.sh "" index.html
-
-# CSS only
-./node_modules/.bin/sass --no-source-map --style=compressed app/scss/main.scss styles.css
-sh make-src/build.sh "" styles.css
-```
-
-### Before opening a pull request
-
-1. Run `npm run build`.
-2. Run `npm run lint`.
-3. Point RetroShare's **Web interface directory** to this repository's
-   `webui/` directory.
-4. Manually test the screens you changed.
-5. If you changed SCSS, include the regenerated `webui-src/styles.css`.
-
-There is no separate formatting command.
-
-### Building older RetroShare versions
-
-If you are testing with an older RetroShare version, you may need to build it
-with the JSON API and WebUI enabled:
-
-```sh
-qmake CONFIG+="debug rs_jsonapi rs_webui"
-make
-```
-
-See the [RetroShare repository](https://github.com/RetroShare/RetroShare) for
-complete build instructions. After building, RetroShare preferences should
-contain both **JSON API** and **Web Interface** pages.
-
-### Useful references
-
-- [Mithril documentation](https://mithril.js.org/)
-- [RetroShare source](https://github.com/RetroShare/RetroShare)
-
-To find RetroShare headers that expose JSON API methods, run this from
-`libretroshare/src/retroshare/` in the RetroShare source tree:
-
-```sh
-grep -c "@jsonapi" *.h | grep -v ":0"
-```
-
-## Get help or report a problem
-
-Open a [GitHub issue](https://github.com/RetroShare/RSNewWebUI/issues) and
-briefly explain what happened, what you expected, and how someone can reproduce
-it. You can also join the RetroShare developer forums to discuss development.
+The web interface is the work of the RetroShare contributors, [defnax](https://github.com/defnax) and [zelfroster](https://github.com/zelfroster)
+among the first. The CMake script that builds it without Node.js is the work of
+[David Bears](https://github.com/dbear496).
