@@ -5,7 +5,7 @@ boards of your node, from any modern browser. It talks to the node through its
 JSON API, on your own computer or on a server without a screen.
 
 This repository is a fork of [RetroShare/RSNewWebUI](https://github.com/RetroShare/RSNewWebUI).
-Its branch `combo` is the web interface of
+Its branch `bleeding-edge` is the web interface of
 [RetroShare Bleeding Edge](https://github.com/jolavillette/RetroShare): its
 packages already contain it, there is nothing to install.
 
@@ -13,9 +13,9 @@ packages already contain it, there is nothing to install.
 
 | Branch | Content |
 |---|---|
-| `combo` | the web interface of Bleeding Edge: `master` with our branches merged, rebuilt at each update |
+| `bleeding-edge` | the web interface of Bleeding Edge: the official code with our branches merged |
 | `fix/...`, `feature/...` | one branch per change |
-| `master` | the commit `combo` starts from |
+| `master` | the official code |
 
 ## Pages
 
@@ -58,7 +58,7 @@ tunnel, keep it running, and use the same address as above:
 
 You need git and Node.js 24 or newer, with npm:
 
-    git clone -b combo https://github.com/jolavillette/RSNewWebUI.git
+    git clone -b bleeding-edge https://github.com/jolavillette/RSNewWebUI.git
     cd RSNewWebUI/webui-src
     npm ci
     npm run build
